@@ -1,0 +1,103 @@
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 200rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 30rpx;
+}
+
+.create-btn {
+  background-color: #00B38A;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 20rpx 60rpx;
+  border-radius: 40rpx;
+  margin-top: 20rpx;
+}
+
+.create-btn::after {
+  border: none;
+}
+
+.resume-list {
+  padding-bottom: 40rpx;
+}
+
+.resume-card {
+  margin-bottom: 20rpx;
+}
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.resume-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.resume-default {
+  padding: 4rpx 16rpx;
+  background-color: #00B38A;
+  color: #fff;
+  font-size: 22rpx;
+  border-radius: 4rpx;
+}
+
+.resume-info {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.resume-tags {
+  margin-bottom: 20rpx;
+}
+
+.resume-actions {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #eee;
+}
+
+.action-btn {
+  flex: 1;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 26rpx;
+  background-color: #f5f5f5;
+  color: #666;
+  border-radius: 8rpx;
+  padding: 0;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.primary {
+  background-color: #00B38A;
+  color: #fff;
+}
+
+.action-btn.danger {
+  background-color: #fff;
+  color: #ff4444;
+  border: 1rpx solid #ff4444;
+}

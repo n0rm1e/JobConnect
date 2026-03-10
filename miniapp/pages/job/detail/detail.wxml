@@ -1,0 +1,116 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+  
+  <block wx:elif="{{job}}">
+    <view class="job-header card">
+      <view class="title-row">
+        <view class="job-title">{{job.title}}</view>
+        <view class="job-salary salary">{{job.salaryMin}}-{{job.salaryMax}}K·{{job.salaryMonths}}薪</view>
+      </view>
+      
+      <view class="job-tags">
+        <text class="tag">{{job.city}}</text>
+        <text class="tag" wx:if="{{job.experienceMin}}">{{job.experienceMin}}-{{job.experienceMax}}年经验</text>
+        <text class="tag" wx:if="{{job.education}}">{{job.education}}</text>
+        <text class="tag" wx:if="{{job.jobType === 0}}">全职</text>
+        <text class="tag" wx:if="{{job.jobType === 1}}">兼职</text>
+        <text class="tag" wx:if="{{job.jobType === 2}}">实习</text>
+      </view>
+      
+      <view class="job-badges">
+        <text class="badge-item" wx:if="{{job.isUrgent}}">急聘</text>
+        <text class="badge-item hot" wx:if="{{job.isHot}}">热门</text>
+      </view>
+    </view>
+    
+    <view class="company-section card" wx:if="{{job.company}}">
+      <view class="company-header">
+        <image class="company-logo" src="{{job.company.logo || '/static/icons/company.png'}}" mode="aspectFill" />
+        <view class="company-info">
+          <view class="company-name">{{job.company.name}}</view>
+          <view class="company-tags">
+            <text class="tag" wx:if="{{job.company.industry}}">{{job.company.industry}}</text>
+            <text class="tag" wx:if="{{job.company.scale}}">{{job.company.scale}}</text>
+            <text class="tag" wx:if="{{job.company.stage}}">{{job.company.stage}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="hr-section card" wx:if="{{job.hr}}">
+      <view class="section-title">招聘者</view>
+      <view class="hr-info">
+        <image class="avatar" src="{{job.hr.avatar || '/static/icons/avatar.png'}}" mode="aspectFill" />
+        <view class="hr-detail">
+          <view class="hr-name">{{job.hr.nickname}}</view>
+          <view class="hr-position text-gray">{{job.hr.position || 'HR'}}</view>
+        </view>
+        <view class="online-status text-primary">在线</view>
+      </view>
+    </view>
+    
+    <view class="description-section card">
+      <view class="section-title">职位描述</view>
+      <view class="description-content">
+        <text>{{job.description || '暂无描述'}}</text>
+      </view>
+    </view>
+    
+    <view class="requirements-section card" wx:if="{{job.requirements}}">
+      <view class="section-title">任职要求</view>
+      <view class="requirements-content">
+        <text>{{job.requirements}}</text>
+      </view>
+    </view>
+    
+    <view class="benefits-section card" wx:if="{{job.benefits}}">
+      <view class="section-title">福利待遇</view>
+      <view class="benefits-content">
+        <text>{{job.benefits}}</text>
+      </view>
+    </view>
+    
+    <view class="skills-section card" wx:if="{{job.skills && job.skills.length > 0}}">
+      <view class="section-title">技能要求</view>
+      <view class="skills-list">
+        <text class="skill-tag" wx:for="{{job.skills}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+    
+    <view class="stats-section card">
+      <view class="stat-item">
+        <text class="stat-value">{{job.viewCount || 0}}</text>
+        <text class="stat-label">浏览</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{job.applyCount || 0}}</text>
+        <text class="stat-label">投递</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{job.chatCount || 0}}</text>
+        <text class="stat-label">沟通</text>
+      </view>
+    </view>
+    
+    <view class="bottom-bar">
+      <view class="action-btns">
+        <view class="action-btn" bindtap="onToggleFavorite">
+          <text class="action-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+          <text class="action-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+        </view>
+        <view class="action-btn" bindtap="onShare">
+          <text class="action-icon">📤</text>
+          <text class="action-text">分享</text>
+        </view>
+      </view>
+      <button class="chat-btn" bindtap="onChat">立即沟通</button>
+      <button class="apply-btn" bindtap="onApply">投递简历</button>
+    </view>
+  </block>
+  
+  <view wx:else class="empty">
+    <text>职位不存在或已下架</text>
+  </view>
+</view>

@@ -1,0 +1,31 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+  
+  <view wx:elif="{{applies.length === 0}}" class="empty">
+    <text class="empty-text">暂无投递记录</text>
+  </view>
+  
+  <view wx:else class="apply-list">
+    <view 
+      class="apply-card" 
+      wx:for="{{applies}}" 
+      wx:key="id"
+      bindtap="onJobTap"
+      data-id="{{item.jobId}}"
+    >
+      <view class="apply-header">
+        <view class="job-title">{{item.jobTitle || '职位'}}</view>
+        <view class="apply-status status-{{item.status}}">{{statusMap[item.status]}}</view>
+      </view>
+      
+      <view class="company-name" wx:if="{{item.companyName}}">{{item.companyName}}</view>
+      
+      <view class="apply-info">
+        <text class="salary" wx:if="{{item.salaryMin}}">{{item.salaryMin}}-{{item.salaryMax}}K</text>
+        <text class="apply-time">{{item.applyTime}}</text>
+      </view>
+    </view>
+  </view>
+</view>

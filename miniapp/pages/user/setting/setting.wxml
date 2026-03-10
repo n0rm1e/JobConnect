@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="setting-group">
+    <view class="setting-item" bindtap="onClearCache">
+      <text class="item-title">清除缓存</text>
+      <text class="item-arrow">></text>
+    </view>
+    <view class="setting-item" bindtap="onAbout">
+      <text class="item-title">关于我们</text>
+      <text class="item-arrow">></text>
+    </view>
+  </view>
+  
+  <view class="setting-group" wx:if="{{isLogin}}">
+    <view class="setting-item logout" bindtap="onLogout">
+      <text class="item-title">退出登录</text>
+    </view>
+  </view>
+  
+  <view class="version">
+    <text>JobConnect v1.0.0</text>
+  </view>
+</view>

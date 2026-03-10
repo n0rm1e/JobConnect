@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="filter-section">
+    <view class="search-row">
+      <input 
+        class="search-input" 
+        placeholder="搜索职位" 
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+    
+    <view class="filter-row">
+      <picker mode="selector" range="{{cities}}" value="{{cityIndex}}" bindchange="onCityChange">
+        <view class="filter-item">
+          {{cities[cityIndex]}} ▼
+        </view>
+      </picker>
+      
+      <picker mode="selector" range="{{salaries}}" value="{{salaryIndex}}" bindchange="onSalaryChange">
+        <view class="filter-item">
+          {{salaries[salaryIndex]}} ▼
+        </view>
+      </picker>
+    </view>
+  </view>
+  
+  <view class="job-list">
+    <view wx:if="{{loading && jobs.length === 0}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    
+    <view wx:elif="{{jobs.length === 0}}" class="empty">
+      <text>暂无符合条件的职位</text>
+    </view>
+    
+    <block wx:else>
+      <view 
+        class="job-card card" 
+        wx:for="{{jobs}}" 
+        wx:key="id"
+        bindtap="onJobTap"
+        data-id="{{item.id}}"
+      >
+        <view class="job-header">
+          <view class="job-title">{{item.title}}</view>
+          <view class="job-salary salary">
+            {{item.salaryMin}}-{{item.salaryMax}}K
+          </view>
+        </view>
+        
+        <view class="job-tags">
+          <text class="tag">{{item.city}}</text>
+          <text class="tag" wx:if="{{item.experienceMin}}">{{item.experienceMin}}-{{item.experienceMax}}年</text>
+          <text class="tag" wx:if="{{item.education}}">{{item.education}}</text>
+        </view>
+        
+        <view class="company-info" wx:if="{{item.company}}">
+          <image class="company-logo" src="{{item.company.logo || '/static/icons/company.png'}}" mode="aspectFill" />
+          <view class="company-detail">
+            <view class="company-name">{{item.company.name}}</view>
+            <view class="company-tags">
+              <text class="tag" wx:if="{{item.company.industry}}">{{item.company.industry}}</text>
+              <text class="tag" wx:if="{{item.company.scale}}">{{item.company.scale}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view wx:if="{{loading}}" class="loading">
+        <text>加载更多...</text>
+      </view>
+      
+      <view wx:elif="{{!hasMore}}" class="no-more">
+        <text>没有更多了</text>
+      </view>
+    </block>
+  </view>
+</view>

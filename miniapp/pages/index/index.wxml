@@ -1,0 +1,104 @@
+<view class="page">
+  <view class="header">
+    <view class="search-box">
+      <input 
+        class="search-input" 
+        placeholder="搜索职位、公司" 
+        value="{{searchValue}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+  </view>
+  
+  <view class="category-section">
+    <view class="category-title">热门职位</view>
+    <view class="category-list">
+      <view class="category-item" bindtap="onCategoryTap" data-category="技术">
+        <text class="category-icon">💻</text>
+        <text class="category-name">技术</text>
+      </view>
+      <view class="category-item" bindtap="onCategoryTap" data-category="产品">
+        <text class="category-icon">📱</text>
+        <text class="category-name">产品</text>
+      </view>
+      <view class="category-item" bindtap="onCategoryTap" data-category="设计">
+        <text class="category-icon">🎨</text>
+        <text class="category-name">设计</text>
+      </view>
+      <view class="category-item" bindtap="onCategoryTap" data-category="运营">
+        <text class="category-icon">📊</text>
+        <text class="category-name">运营</text>
+      </view>
+      <view class="category-item" bindtap="onCategoryTap" data-category="市场">
+        <text class="category-icon">📈</text>
+        <text class="category-name">市场</text>
+      </view>
+      <view class="category-item" bindtap="onCategoryTap" data-category="销售">
+        <text class="category-icon">💼</text>
+        <text class="category-name">销售</text>
+      </view>
+      <view class="category-item" bindtap="onCategoryTap" data-category="人事">
+        <text class="category-icon">👥</text>
+        <text class="category-name">人事</text>
+      </view>
+      <view class="category-item" bindtap="onCategoryTap" data-category="财务">
+        <text class="category-icon">💰</text>
+        <text class="category-name">财务</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="recommend-section">
+    <view class="section-title">推荐职位</view>
+    
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    
+    <view wx:elif="{{recommendJobs.length === 0}}" class="empty">
+      <text>暂无推荐职位</text>
+    </view>
+    
+    <view wx:else class="job-list">
+      <view 
+        class="job-card card" 
+        wx:for="{{recommendJobs}}" 
+        wx:key="id"
+        bindtap="onJobTap"
+        data-id="{{item.id}}"
+      >
+        <view class="job-header">
+          <view class="job-title">{{item.title}}</view>
+          <view class="job-salary salary">
+            {{item.salaryMin}}-{{item.salaryMax}}K
+          </view>
+        </view>
+        
+        <view class="job-tags">
+          <text class="tag">{{item.city}}</text>
+          <text class="tag" wx:if="{{item.experienceMin}}">{{item.experienceMin}}-{{item.experienceMax}}年</text>
+          <text class="tag" wx:if="{{item.education}}">{{item.education}}</text>
+        </view>
+        
+        <view class="company-info" wx:if="{{item.company}}">
+          <image class="company-logo" src="{{item.company.logo || '/static/icons/company.png'}}" mode="aspectFill" />
+          <view class="company-detail">
+            <view class="company-name">{{item.company.name}}</view>
+            <view class="company-tags">
+              <text class="tag" wx:if="{{item.company.industry}}">{{item.company.industry}}</text>
+              <text class="tag" wx:if="{{item.company.scale}}">{{item.company.scale}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="hr-info" wx:if="{{item.hr}}">
+          <image class="avatar-small" src="{{item.hr.avatar || '/static/icons/avatar.png'}}" mode="aspectFill" />
+          <text class="hr-name">{{item.hr.nickname}}</text>
+          <text class="text-gray">·在线沟通</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

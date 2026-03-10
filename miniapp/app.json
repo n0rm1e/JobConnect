@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/job/list/list",
+    "pages/job/detail/detail",
+    "pages/chat/list/list",
+    "pages/chat/detail/detail",
+    "pages/resume/list/list",
+    "pages/resume/edit/edit",
+    "pages/user/index/index",
+    "pages/user/login/login",
+    "pages/user/setting/setting",
+    "pages/apply/list/list",
+    "pages/favorite/list/list",
+    "pages/history/list/list"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#00B38A",
+    "navigationBarTitleText": "JobConnect",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#00B38A",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/chat/list/list",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/user/index/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

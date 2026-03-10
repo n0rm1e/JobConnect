@@ -1,0 +1,48 @@
+<view class="page">
+  <view wx:if="{{!loading && conversations.length === 0}}" class="empty">
+    <view wx:if="{{!isLogin}}">
+      <text class="empty-text">登录后查看消息</text>
+      <button class="login-btn" bindtap="onLogin">立即登录</button>
+    </view>
+    <view wx:else>
+      <text class="empty-text">暂无消息</text>
+    </view>
+  </view>
+  
+  <view wx:else class="conversation-list">
+    <view 
+      class="conversation-item card" 
+      wx:for="{{conversations}}" 
+      wx:key="id"
+      bindtap="onConversationTap"
+      data-id="{{item.id}}"
+    >
+      <view class="avatar-wrapper">
+        <image class="avatar" src="{{item.hr.avatar || item.candidate.avatar || '/static/icons/avatar.png'}}" mode="aspectFill" />
+        <view wx:if="{{item.unread > 0}}" class="unread-badge">{{item.unread > 99 ? '99+' : item.unread}}</view>
+      </view>
+      
+      <view class="conversation-content">
+        <view class="conversation-header">
+          <view class="conversation-name">
+            {{item.hr.nickname || item.candidate.nickname}}
+          </view>
+          <view class="conversation-time">
+            {{item.lastMessageTime}}
+          </view>
+        </view>
+        
+        <view class="conversation-job" wx:if="{{item.job}}">
+          {{item.job.title}}
+        </view>
+        
+        <view class="conversation-message">
+          <text wx:if="{{item.lastMessageType === 'text'}}">{{item.lastMessage}}</text>
+          <text wx:elif="{{item.lastMessageType === 'image'}}">[图片]</text>
+          <text wx:elif="{{item.lastMessageType === 'resume'}}">[简历]</text>
+          <text wx:else>{{item.lastMessage}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

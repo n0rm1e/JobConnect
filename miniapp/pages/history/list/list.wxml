@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="header" wx:if="{{histories.length > 0}}">
+    <view class="clear-btn" bindtap="onClearHistory">清空记录</view>
+  </view>
+  
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+  
+  <view wx:elif="{{histories.length === 0}}" class="empty">
+    <text class="empty-text">暂无浏览记录</text>
+  </view>
+  
+  <view wx:else class="history-list">
+    <view 
+      class="history-card" 
+      wx:for="{{histories}}" 
+      wx:key="id"
+      bindtap="onJobTap"
+      data-id="{{item.jobId || item.targetId}}"
+    >
+      <view class="job-title">{{item.jobTitle || item.title}}</view>
+      <view class="company-name" wx:if="{{item.companyName}}">{{item.companyName}}</view>
+      <view class="job-info">
+        <text class="salary" wx:if="{{item.salaryMin}}">{{item.salaryMin}}-{{item.salaryMax}}K</text>
+        <text class="view-time">{{item.viewTime}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,111 @@
+<view class="page">
+  <view class="form">
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <view class="form-item">
+        <text class="label">简历标题</text>
+        <input 
+          class="input" 
+          placeholder="如: 个人简历" 
+          value="{{resume.title}}"
+          data-field="title"
+          bindinput="onInputChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="label required">姓名</text>
+        <input 
+          class="input" 
+          placeholder="请输入姓名" 
+          value="{{resume.name}}"
+          data-field="name"
+          bindinput="onInputChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="label required">手机号</text>
+        <input 
+          class="input" 
+          type="number" 
+          placeholder="请输入手机号" 
+          maxlength="11"
+          value="{{resume.phone}}"
+          data-field="phone"
+          bindinput="onInputChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="label">邮箱</text>
+        <input 
+          class="input" 
+          placeholder="请输入邮箱" 
+          value="{{resume.email}}"
+          data-field="email"
+          bindinput="onInputChange"
+        />
+      </view>
+      
+      <view class="form-item">
+        <text class="label">性别</text>
+        <picker mode="selector" range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+          <view class="picker">{{genderOptions[genderIndex]}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">学历</text>
+        <picker mode="selector" range="{{educationOptions}}" value="{{educationIndex}}" bindchange="onEducationChange">
+          <view class="picker">{{educationOptions[educationIndex]}}</view>
+        </picker>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">工作年限</text>
+        <input 
+          class="input" 
+          type="number" 
+          placeholder="请输入工作年限" 
+          value="{{resume.experienceYears}}"
+          data-field="experienceYears"
+          bindinput="onInputChange"
+        />
+      </view>
+    </view>
+    
+    <view class="form-section">
+      <view class="section-title">技能标签</view>
+      
+      <view class="form-item">
+        <textarea 
+          class="textarea" 
+          placeholder="请输入技能标签，用逗号分隔" 
+          value="{{resume.skills}}"
+          data-field="skills"
+          bindinput="onInputChange"
+        />
+      </view>
+    </view>
+    
+    <view class="form-section">
+      <view class="section-title">自我介绍</view>
+      
+      <view class="form-item">
+        <textarea 
+          class="textarea" 
+          placeholder="请输入自我介绍" 
+          value="{{resume.introduction}}"
+          data-field="introduction"
+          bindinput="onInputChange"
+        />
+      </view>
+    </view>
+  </view>
+  
+  <view class="bottom-bar">
+    <button class="submit-btn" bindtap="onSubmit">保存简历</button>
+  </view>
+</view>

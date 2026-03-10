@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="message-list">
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+    
+    <block wx:else>
+      <view 
+        class="message-item {{item.senderId === userInfo.id ? 'self' : 'other'}}" 
+        wx:for="{{messages}}" 
+        wx:key="index"
+      >
+        <image 
+          class="message-avatar" 
+          src="{{item.senderId === userInfo.id ? (userInfo.avatar || '/static/icons/avatar.png') : (otherUser.avatar || '/static/icons/avatar.png')}}" 
+          mode="aspectFill" 
+        />
+        
+        <view class="message-content">
+          <view class="message-name">{{item.senderId === userInfo.id ? userInfo.nickname : otherUser.nickname}}</view>
+          <view class="message-time">{{item.sendTime}}</view>
+          <view class="message-bubble">
+            <text wx:if="{{item.type === 'text'}}">{{item.content}}</text>
+            <image wx:elif="{{item.type === 'image'}}" class="message-image" src="{{item.content}}" mode="widthFix" />
+            <view wx:elif="{{item.type === 'resume'}}" class="message-resume">
+              <text class="resume-icon">📄</text>
+              <text>简历</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+  
+  <view class="input-bar">
+    <input 
+      class="message-input" 
+      placeholder="输入消息..." 
+      value="{{inputMessage}}"
+      bindinput="onInputChange"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    <button class="send-btn" bindtap="sendMessage">发送</button>
+  </view>
+</view>

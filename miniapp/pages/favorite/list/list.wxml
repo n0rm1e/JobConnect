@@ -1,0 +1,29 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+  
+  <view wx:elif="{{favorites.length === 0}}" class="empty">
+    <text class="empty-text">暂无收藏</text>
+  </view>
+  
+  <view wx:else class="favorite-list">
+    <view 
+      class="favorite-card" 
+      wx:for="{{favorites}}" 
+      wx:key="id"
+    >
+      <view class="card-content" bindtap="onJobTap" data-id="{{item.jobId || item.targetId}}">
+        <view class="job-title">{{item.title}}</view>
+        <view class="company-name" wx:if="{{item.companyName}}">{{item.companyName}}</view>
+        <view class="job-info">
+          <text class="salary" wx:if="{{item.salaryMin}}">{{item.salaryMin}}-{{item.salaryMax}}K</text>
+          <text class="city" wx:if="{{item.city}}">{{item.city}}</text>
+        </view>
+      </view>
+      <view class="card-action">
+        <button class="remove-btn" catchtap="onRemoveFavorite" data-id="{{item.id}}">取消收藏</button>
+      </view>
+    </view>
+  </view>
+</view>
